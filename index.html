@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Трекер финансов">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Трекер финансов</title>
+<style>
+:root{--bg:#f4f5f8;--surface:#fff;--surface2:#f0f2f6;--text:#171923;--muted:#747989;--line:#e7e9ef;--accent:#6558e8;--accent2:#eeeaff;--green:#15966b;--red:#dc5a64;--shadow:0 8px 28px rgba(25,30,50,.07)}
+[data-theme="dark"]{--bg:#11131a;--surface:#1b1e28;--surface2:#252936;--text:#f4f5fa;--muted:#a1a7b6;--line:#303544;--accent:#9a8fff;--accent2:#302c4e;--green:#48c99a;--red:#ff7b84;--shadow:0 8px 28px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:480px;margin-inline:auto;min-height:100vh;padding-bottom:94px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit} .app{padding:18px 16px 24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--accent)}.head-actions{display:flex;gap:9px}.icon-btn{width:40px;height:40px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);font-size:18px}
+h2{font-size:17px;margin:22px 0 12px;letter-spacing:-.2px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:var(--shadow)}
+.total-card{background:linear-gradient(135deg,#6558e8,#8175f5);color:white;border:0;padding:20px}.total-label{opacity:.85;font-size:13px}.total-value{font-size:30px;font-weight:800;letter-spacing:-1px;margin:5px 0 14px}.count-pill{float:right;background:#ffffff2c;border-radius:20px;padding:5px 9px;font-size:11px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:9px}.split-card{background:#ffffff20;border:1px solid #ffffff25;border-radius:15px;padding:11px}.split-card .k{font-size:11px;opacity:.85}.split-card strong{display:block;font-size:17px;margin:3px 0}.split-card .small{color:#ffffffc7}
+.currency-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.currency-chip{background:#ffffff20;border-radius:12px;padding:8px 5px;text-align:center}.currency-chip b{display:block;font-size:11px}.currency-chip span{font-size:12px;white-space:nowrap}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.quick button{padding:13px 7px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);font-weight:650;font-size:13px}.quick i{display:block;font-style:normal;font-size:19px;margin-bottom:4px}.quick .expense{color:var(--red)}.quick .income{color:var(--green)}.quick .transfer{color:var(--accent)}
+.segment{display:flex;gap:5px;background:var(--surface2);padding:4px;border-radius:13px}.segment button{flex:1;background:transparent;padding:8px 4px;border-radius:10px;font-size:12px;color:var(--muted)}.segment button.active{background:var(--surface);color:var(--text);box-shadow:0 2px 7px #00000010;font-weight:700}
+.account-list{margin-top:11px}.account{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.account:last-child{border-bottom:0}.acc-icon{width:42px;height:42px;border-radius:14px;background:var(--accent2);display:grid;place-items:center;font-size:19px;flex:none}.acc-main{min-width:0;flex:1}.acc-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc-sub{font-size:11px;color:var(--muted);margin-top:2px}.acc-amount{text-align:right;font-weight:750;font-size:14px;white-space:nowrap}.acc-base{font-size:11px;color:var(--muted);font-weight:400}.acc-actions{display:flex;gap:4px;margin-left:5px}.mini-btn{background:var(--surface2);border-radius:9px;width:29px;height:29px;font-size:14px;color:var(--muted)}
+.progress{height:4px;background:var(--surface2);border-radius:8px;margin-top:7px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);border-radius:8px}.list-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:12px;font-weight:700}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.add-account{background:var(--accent2);color:var(--accent);padding:8px 11px;border-radius:11px;font-weight:700;font-size:12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 10px}.stat label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:15px;margin-top:5px;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}
+.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.transaction:last-child{border:0}.tx-icon{width:39px;height:39px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:17px}.tx-main{flex:1;min-width:0}.tx-title{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-meta{font-size:11px;color:var(--muted);margin-top:2px}.tx-amount{text-align:right;font-weight:750;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.page{display:none}.page.active{display:block}.bottom-nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:9px 20px calc(9px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around}.nav-btn{background:transparent;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:65px}.nav-btn .ni{font-size:20px}.nav-btn.active{color:var(--accent);font-weight:700}.fab{width:53px;height:53px;border-radius:18px;background:var(--accent);color:white;font-size:29px;box-shadow:0 8px 18px #6558e855;margin-top:-27px;border:4px solid var(--bg)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar select,.field input,.field select,.field textarea,.filter-select{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}.toolbar select{width:auto;flex:1}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{background:var(--surface);}.field textarea{min-height:70px;resize:vertical}
+.btn{padding:12px 15px;border-radius:13px;background:var(--accent);color:white;font-weight:700}.btn.secondary{background:var(--surface2);color:var(--text)}.btn.danger{background:#ffe9eb;color:#b52e3b}.btn.full{width:100%}.button-row{display:flex;gap:8px}.button-row>*{flex:1}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end;justify-content:center}.modal-backdrop.show{display:flex}.modal{width:min(480px,100%);max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:20px 17px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px #0002}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{margin:0}.close{width:34px;height:34px;border-radius:11px;background:var(--surface2);font-size:19px}
+.type-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);padding:4px;border-radius:13px}.type-tabs button{background:transparent;padding:9px 2px;border-radius:10px;font-size:12px;color:var(--muted)}.type-tabs button.active{background:var(--surface);color:var(--text);font-weight:750}
+.settings-group{margin-bottom:16px}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border:0}.settings-row input{width:105px;text-align:right;padding:8px}.account-tools{display:flex;gap:8px;flex-wrap:wrap}.account-tools button{font-size:12px}.hidden{display:none!important}
+@media(min-width:481px){body{margin:20px auto;border-radius:26px;min-height:calc(100vh - 40px);overflow-x:hidden}.bottom-nav{bottom:20px;border-radius:0 0 26px 26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">Трекер <span>финансов</span></div><div class="head-actions"><button class="icon-btn" id="themeBtn" aria-label="Сменить тему">☾</button></div></header>
+<section id="overview" class="page active">
+<div id="totalCard"></div>
+<div class="quick">
+<button onclick="openTx('expense')"><i class="expense">↗</i>Расход</button>
+<button onclick="openTx('income')"><i class="income">↙</i>Доход</button>
+<button onclick="openTx('transfer')"><i class="transfer">⇄</i>Перевод</button>
+</div>
+<div class="section-head"><h2>Балансы по счетам</h2><button class="add-account" onclick="openAccount()">＋ Счёт</button></div>
+<div class="segment" id="balanceFilter"><button class="active" data-filter="all">Все</button><button data-filter="available">Доступные</button><button data-filter="savings">Сбережения</button></div>
+<div class="card account-list" id="accountBalances"></div>
+<h2>Сводка за текущий месяц</h2><div class="stats" id="monthStats"></div>
+<div class="section-head"><h2>Последние операции</h2><button class="add-account" onclick="navigate('history')">Все →</button></div>
+<div class="card" id="recentTx"></div>
+</section>
+<section id="history" class="page">
+<h2>История операций</h2>
+<div class="toolbar"><select id="historyType"><option value="all">Все операции</option><option value="expense">Расходы</option><option value="income">Доходы</option><option value="transfer">Переводы</option></select><select id="historyAccount"><option value="all">Все счета</option></select></div>
+<div class="card" id="historyList"></div>
+</section>
+<section id="accounts" class="page">
+<h2>Счета и настройки</h2>
+<div class="card settings-group"><h3>Основная валюта учёта</h3><div class="field"><select id="baseCurrency"><option value="BYN">BYN — белорусский рубль</option><option value="USD">USD — доллар США</option><option value="EUR">EUR — евро</option><option value="RUB">RUB — российский рубль</option></select></div><div class="small">Курсы показывают, сколько единиц основной валюты стоит 1 единица другой валюты.</div><h3 style="margin-top:17px">Курсы валют</h3><div id="rates"></div></div>
+<div class="section-head"><h2>Мои счета</h2><button class="add-account" onclick="openAccount()">＋ Добавить</button></div><div class="card" id="manageAccounts"></div>
+<h2>Данные</h2><div class="card"><div class="account-tools"><button class="btn secondary" onclick="exportJSON()">Экспорт в JSON</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Импорт из JSON</button><button class="btn danger" onclick="resetDemo()">Сброс к демо-данным</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div><p class="small">Резервная копия содержит счета, курсы и историю операций.</p></div>
+</section>
+</div>
+<nav class="bottom-nav">
+<button class="nav-btn active" data-page="overview"><span class="ni">⌂</span>Обзор</button>
+<button class="fab" onclick="openTx('expense')" aria-label="Добавить операцию">＋</button>
+<button class="nav-btn" data-page="history"><span class="ni">↕</span>История</button>
+<button class="nav-btn" data-page="accounts"><span class="ni">▣</span>Счета</button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Новая операция</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const CURRENCIES=['BYN','USD','EUR','RUB'], SYMBOL={BYN:'Br',USD:'$',EUR:'€',RUB:'₽'};
+const EXPENSES=['Продукты','Кафе и рестораны','Транспорт / Авто','Жильё и коммуналка','Подписки и связь','Здоровье','Развлечения','Одежда и покупки','Прочее'];
+const INCOMES=['Зарплата','Фриланс / Подработка','Инвестиции / Проценты','Подарки / Кешбэк','Прочее'];
+const KEY='financeTracker_v1';
+const demo=()=>({base:'BYN',rates:{BYN:1,USD:3.25,EUR:3.52,RUB:.035},accounts:[
+{id:'a1',name:'Основная карта',currency:'BYN',balance:2450.5,savings:false,kind:'card'},
+{id:'a2',name:'Наличные USD',currency:'USD',balance:320,savings:false,kind:'cash'},
+{id:'a3',name:'Накопления',currency:'EUR',balance:850,savings:true,kind:'savings'},
+{id:'a4',name:'Резерв RUB',currency:'RUB',balance:25000,savings:true,kind:'savings'}],
+transactions:[
+{id:'t1',type:'income',accountId:'a1',amount:3200,currency:'BYN',category:'Зарплата',note:'Зарплата',date:new Date(new Date().getFullYear(),new Date().getMonth(),3,10).toISOString()},
+{id:'t2',type:'expense',accountId:'a1',amount:86.4,currency:'BYN',category:'Продукты',note:'Покупки на неделю',date:new Date(new Date().getFullYear(),new Date().getMonth(),5,18).toISOString()},
+{id:'t3',type:'expense',accountId:'a2',amount:18,currency:'USD',category:'Кафе и рестораны',note:'Ужин',date:new Date(new Date().getFullYear(),new Date().getMonth(),7,20).toISOString()}]});
+let state=load(), balanceFilter='all', editingTx=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||demo()}catch(e){return demo()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n,c){return new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0)+' '+SYMBOL[c]}
+function rate(c){return Number(state.rates[c]||1)}
+function toBase(amount,c){return Number(amount)*rate(c)}
+function total(list){return list.reduce((s,a)=>s+toBase(a.balance,a.currency),0)}
+function acc(id){return state.accounts.find(a=>a.id===id)}
+function typeName(t){return t==='expense'?'Расход':t==='income'?'Доход':'Перевод'}
+function icon(a){return a.savings?'🐷':a.kind==='cash'?'💵':'💳'}
+function dateText(d){return new Date(d).toLocaleDateString('ru-RU',{day:'2-digit',month:'short'})}
+function render(){
+ document.documentElement.dataset.theme=localStorage.getItem('financeTheme')||'light';
+ document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';
+ renderOverview();renderHistory();renderAccounts();
+}
+function renderOverview(){
+ const all=state.accounts, available=all.filter(a=>!a.savings), savings=all.filter(a=>a.savings), sum=total(all), av=total(available), sv=total(savings);
+ const pct=x=>sum?Math.round(x/sum*100):0;
+ document.getElementById('totalCard').innerHTML=`<div class="card total-card"><span class="count-pill">${all.length} счетов</span><div class="total-label">Всего на всех счетах</div><div class="total-value">${fmt(sum,state.base)}</div><div class="split"><div class="split-card"><div class="k">Доступные деньги</div><strong>${fmt(av,state.base)}</strong><div class="small">${available.length} счетов · ${pct(av)}%</div></div><div class="split-card"><div class="k">Сбережения</div><strong>${fmt(sv,state.base)}</strong><div class="small">${savings.length} счетов · ${pct(sv)}%</div></div></div><div class="currency-row">${CURRENCIES.map(c=>`<div class="currency-chip"><b>${c}</b><span>${fmt(all.filter(a=>a.currency===c).reduce((s,a)=>s+a.balance,0),c)}</span></div>`).join('')}</div></div>`;
+ const filtered=all.filter(a=>balanceFilter==='all'||(balanceFilter==='savings'?a.savings:!a.savings));
+ document.getElementById('accountBalances').innerHTML=filtered.length?filtered.map(a=>accountRow(a,sum)).join('')+`<div class="list-total"><span>${filtered.length} счетов</span><span>${fmt(total(filtered),state.base)}</span></div>`:'<div class="empty">Нет счетов в этой группе</div>';
+ document.getElementById('monthStats').innerHTML=monthSummary();
+ document.getElementById('recentTx').innerHTML=txList([...state.transactions].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5));
+}
+function accountRow(a,grand){let p=grand?Math.max(0,Math.min(100,toBase(a.balance,a.currency)/grand*100)):0;return `<div class="account"><div class="acc-icon">${icon(a)}</div><div class="acc-main" onclick="showAccountHistory('${a.id}')"><div class="acc-name">${esc(a.name)}</div><div class="acc-sub">${a.savings?'Сбережения':'Доступные деньги'} · ${a.currency}</div><div class="progress"><span style="width:${p}%"></span></div></div><div class="acc-amount">${fmt(a.balance,a.currency)}${a.currency!==state.base?`<div class="acc-base">≈ ${fmt(toBase(a.balance,a.currency),state.base)}</div>`:''}</div><div class="acc-actions"><button class="mini-btn" title="Изменить баланс" onclick="quickBalance('${a.id}')">✎</button></div></div>`}
+function monthSummary(){let now=new Date(),tx=state.transactions.filter(t=>new Date(t.date).getMonth()===now.getMonth()&&new Date(t.date).getFullYear()===now.getFullYear());let inc=tx.filter(t=>t.type==='income').reduce((s,t)=>s+toBase(t.amount,t.currency),0),out=tx.filter(t=>t.type==='expense').reduce((s,t)=>s+toBase(t.amount,t.currency),0);return `<div class="stat"><label>Доходы</label><strong class="positive">${fmt(inc,state.base)}</strong></div><div class="stat"><label>Расходы</label><strong class="negative">${fmt(out,state.base)}</strong></div><div class="stat"><label>Остаток</label><strong>${fmt(inc-out,state.base)}</strong></div>`}
+function txList(items){if(!items.length)return '<div class="empty">Операций пока нет</div>';return items.map(t=>{let a=acc(t.accountId),sign=t.type==='income'?'+':t.type==='expense'?'−':'';let title=t.type==='transfer'?`Перевод: ${esc(acc(t.fromId)?.name||'Счёт')} → ${esc(acc(t.toId)?.name||'Счёт')}`:esc(t.note||t.category);return `<div class="transaction"><div class="tx-icon">${t.type==='income'?'↙':t.type==='expense'?'↗':'⇄'}</div><div class="tx-main"><div class="tx-title">${title}</div><div class="tx-meta">${esc(t.category||'Перевод')} · ${dateText(t.date)}${a?' · '+esc(a.name):''}</div></div><div class="tx-amount ${t.type==='income'?'positive':t.type==='expense'?'negative':''}">${t.type==='transfer'?'⇄':sign+fmt(t.amount,t.currency)}</div><button class="mini-btn" onclick="deleteTx('${t.id}')" title="Удалить">×</button></div>`}).join('')}
+function renderHistory(){let type=document.getElementById('historyType')?.value||'all',aid=document.getElementById('historyAccount')?.value||'all';let sel=document.getElementById('historyAccount');if(sel){let old=aid;sel.innerHTML='<option value="all">Все счета</option>'+state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('');sel.value=state.accounts.some(a=>a.id===old)?old:'all';}
+ let items=[...state.transactions].sort((a,b)=>new Date(b.date)-new Date(a.date)).filter(t=>(type==='all'||t.type===type)&&(aid==='all'||t.accountId===aid||t.fromId===aid||t.toId===aid));document.getElementById('historyList').innerHTML=txList(items)}
+function renderAccounts(){document.getElementById('baseCurrency').value=state.base;document.getElementById('rates').innerHTML=CURRENCIES.filter(c=>c!==state.base).map(c=>`<div class="settings-row"><div><b>${c}</b><div class="small">1 ${c} = ? ${state.base}</div></div><input type="number" min="0.000001" step="any" value="${rate(c)}" onchange="setRate('${c}',this.value)"></div>`).join('');document.getElementById('manageAccounts').innerHTML=state.accounts.map(a=>`<div class="settings-row"><div><b>${esc(a.name)}</b><div class="small">${a.currency} · ${a.savings?'Сбережения':'Доступные'} · ${fmt(a.balance,a.currency)}</div></div><div class="acc-actions"><button class="mini-btn" onclick="openAccount('${a.id}')">✎</button><button class="mini-btn" onclick="deleteAccount('${a.id}')">×</button></div></div>`).join('')||'<div class="empty">Счетов пока нет</div>'}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')renderHistory();if(page==='accounts')renderAccounts();window.scrollTo(0,0)}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+document.getElementById('balanceFilter').onclick=e=>{let b=e.target.closest('button');if(!b)return;balanceFilter=b.dataset.filter;document.querySelectorAll('#balanceFilter button').forEach(x=>x.classList.toggle('active',x===b));renderOverview()};
+document.getElementById('historyType').onchange=renderHistory;document.getElementById('historyAccount').onchange=renderHistory;
+document.getElementById('themeBtn').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('financeTheme',t);render()};
+document.getElementById('baseCurrency').onchange=e=>{let next=e.target.value,old=state.base;if(next===old)return;let factor=rate(next);for(let c of CURRENCIES)state.rates[c]=rate(c)/factor;state.base=next;state.rates[next]=1;save();render()};
+function setRate(c,v){let n=Number(v);if(!(n>0)){alert('Курс должен быть больше нуля');renderAccounts();return}state.rates[c]=n;save();render()}
+function showModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+function openTx(type='expense'){
+ const tabs=['expense','income','transfer'];showModal('Новая операция',`<div class="type-tabs">${tabs.map(t=>`<button data-t="${t}" class="${t===type?'active':''}" onclick="switchTxType('${t}')">${typeName(t)}</button>`).join('')}</div><div id="txForm"></div>`);buildTxForm(type)
+}
+function switchTxType(t){document.querySelectorAll('.type-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));buildTxForm(t)}
+function accountOptions(selected){return state.accounts.map(a=>`<option value="${a.id}" ${a.id===selected?'selected':''}>${esc(a.name)} (${a.currency})</option>`).join('')}
+function buildTxForm(type){
+ let first=state.accounts[0];if(!first){document.getElementById('txForm').innerHTML='<p class="empty">Сначала создайте счёт.</p><button class="btn full" onclick="closeModal();navigate(\\'accounts\\')">К счетам</button>';return}
+ let cats=type==='expense'?EXPENSES:INCOMES;
+ if(type==='transfer'){document.getElementById('txForm').innerHTML=`<div class="field"><label>Со счёта</label><select id="fromAcc" onchange="updateTransferPreview()">${accountOptions(first.id)}</select></div><div class="field"><label>На счёт</label><select id="toAcc" onchange="updateTransferPreview()">${accountOptions(state.accounts[1]?.id||first.id)}</select></div><div class="field"><label>Сумма списания</label><input id="sendAmount" type="number" min="0" step="any" placeholder="0.00" oninput="updateTransferPreview()"></div><div class="field"><label>Сумма зачисления</label><input id="receiveAmount" type="number" min="0" step="any" placeholder="Автоматически" ></div><div class="small" id="transferHint">Перевод не учитывается в доходах и расходах.</div><div class="field"><label>Дата</label><input id="txDate" type="datetime-local" value="${localDateTime()}"></div><div class="field"><label>Заметка</label><input id="txNote" placeholder="Необязательно"></div><button class="btn full" onclick="saveTransfer()">Сохранить перевод</button>`;updateTransferPreview();return}
+ document.getElementById('txForm').innerHTML=`<div class="field"><label>Счёт</label><select id="txAccount">${accountOptions(first.id)}</select></div><div class="field"><label>Сумма</label><input id="txAmount" type="number" min="0" step="any" placeholder="0.00"></div><div class="field"><label>Категория</label><select id="txCategory">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div class="field"><label>Дата</label><input id="txDate" type="datetime-local" value="${localDateTime()}"></div><div class="field"><label>Заметка</label><input id="txNote" placeholder="Необязательно"></div><button class="btn full" onclick="saveTx('${type}')">Сохранить ${typeName(type).toLowerCase()}</button>`
+}
+function localDateTime(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function updateTransferPreview(){let f=acc(document.getElementById('fromAcc')?.value),t=acc(document.getElementById('toAcc')?.value),amt=Number(document.getElementById('sendAmount')?.value||0),r=document.getElementById('receiveAmount');if(!f||!t||!r)return;if(f.currency===t.currency){r.value=amt?amt:'';r.readOnly=true}else{r.readOnly=false;if(!r.dataset.manual||!r.value)r.value=amt?(amt*rate(f.currency)/rate(t.currency)).toFixed(2):'';document.getElementById('transferHint').textContent=`Ориентировочно по курсу: ${amt?fmt(amt*rate(f.currency)/rate(t.currency),t.currency):'—'}. Сумму зачисления можно изменить вручную.`}}
+function saveTx(type){let a=acc(document.getElementById('txAccount').value),amount=Number(document.getElementById('txAmount').value);if(!(amount>0)){alert('Укажите сумму больше нуля');return}if(type==='expense'&&a.balance<amount){if(!confirm('На счёте недостаточно средств. Всё равно записать расход?'))return}a.balance+=type==='income'?amount:-amount;state.transactions.push({id:crypto.randomUUID?.()||String(Date.now()),type,accountId:a.id,amount,currency:a.currency,category:document.getElementById('txCategory').value,note:document.getElementById('txNote').value,date:new Date(document.getElementById('txDate').value).toISOString()});save();closeModal();render()}
+function saveTransfer(){let f=acc(document.getElementById('fromAcc').value),t=acc(document.getElementById('toAcc').value),send=Number(document.getElementById('sendAmount').value),receive=Number(document.getElementById('receiveAmount').value);if(!f||!t||f.id===t.id){alert('Выберите два разных счёта');return}if(!(send>0)||!(receive>0)){alert('Проверьте суммы перевода');return}if(f.balance<send&&!confirm('На счёте недостаточно средств. Продолжить?'))return;f.balance-=send;t.balance+=receive;state.transactions.push({id:crypto.randomUUID?.()||String(Date.now()),type:'transfer',fromId:f.id,toId:t.id,accountId:f.id,amount:send,receiveAmount:receive,currency:f.currency,toCurrency:t.currency,note:document.getElementById('txNote').value,date:new Date(document.getElementById('txDate').value).toISOString()});save();closeModal();render()}
+function deleteTx(id){let t=state.transactions.find(x=>x.id===id);if(!t||!confirm('Удалить операцию? Баланс счетов будет восстановлен.'))return;if(t.type==='income'){let a=acc(t.accountId);if(a)a.balance-=t.amount}else if(t.type==='expense'){let a=acc(t.accountId);if(a)a.balance+=t.amount}else{let f=acc(t.fromId),to=acc(t.toId);if(f)f.balance+=t.amount;if(to)to.balance-=t.receiveAmount}state.transactions=state.transactions.filter(x=>x.id!==id);save();render()}
+function openAccount(id){let a=id?acc(id):null;showModal(a?'Редактировать счёт':'Новый счёт',`<div class="field"><label>Название</label><input id="aName" maxlength="50" value="${esc(a?.name||'')}" placeholder="Например, Основная карта"></div><div class="field"><label>Валюта</label><select id="aCurrency">${CURRENCIES.map(c=>`<option ${c===(a?.currency||state.base)?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Текущий баланс</label><input id="aBalance" type="number" step="any" value="${a?.balance??0}"></div><div class="field"><label>Тип счёта</label><select id="aKind"><option value="card" ${a?.kind!=='cash'&&a?.kind!=='savings'?'selected':''}>Банковская карта</option><option value="cash" ${a?.kind==='cash'?'selected':''}>Наличные</option><option value="savings" ${a?.kind==='savings'?'selected':''}>Сбережения</option></select></div><div class="field"><label><input type="checkbox" id="aSavings" ${a?.savings?'checked':''} style="width:auto"> Отметить как «Сбережения»</label></div><button class="btn full" onclick="saveAccount('${id||''}')">Сохранить счёт</button>`);document.getElementById('aKind').onchange=e=>{if(e.target.value==='savings')document.getElementById('aSavings').checked=true};}
+function saveAccount(id){let name=document.getElementById('aName').value.trim(),balance=Number(document.getElementById('aBalance').value);if(!name||!Number.isFinite(balance)){alert('Введите название и корректный баланс');return}let kind=document.getElementById('aKind').value,savings=document.getElementById('aSavings').checked||kind==='savings';if(id){let a=acc(id);Object.assign(a,{name,balance,currency:document.getElementById('aCurrency').value,kind,savings})}else state.accounts.push({id:crypto.randomUUID?.()||String(Date.now()),name,balance,currency:document.getElementById('aCurrency').value,kind,savings});save();closeModal();render()}
+function quickBalance(id){let a=acc(id),v=prompt(`Новый баланс счёта «${a.name}» (${a.currency}):`,a.balance);if(v===null)return;let n=Number(v);if(!Number.isFinite(n)){alert('Некорректное число');return}a.balance=n;save();render()}
+function deleteAccount(id){let a=acc(id);if(state.transactions.some(t=>t.accountId===id||t.fromId===id||t.toId===id)){alert('Нельзя удалить счёт, к которому привязаны операции. Сначала удалите эти операции.');return}if(confirm(`Удалить счёт «${a.name}»?`)){state.accounts=state.accounts.filter(x=>x.id!==id);save();render()}}
+function showAccountHistory(id){navigate('history');document.getElementById('historyAccount').value=id;renderHistory()}
+function exportJSON(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='treker-finansov-backup.json';a.click();URL.revokeObjectURL(url)}
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.accounts)||!Array.isArray(x.transactions)||!CURRENCIES.includes(x.base))throw Error();if(!x.rates||!CURRENCIES.every(c=>Number(x.rates[c])>0))throw Error();if(!confirm('Заменить текущие данные импортированными?'))return;state=x;save();render();alert('Импорт завершён')}catch(err){alert('Не удалось импортировать файл. Проверьте формат JSON.')}e.target.value=''};
+function resetDemo(){if(confirm('Все текущие данные будут заменены демо-данными. Продолжить?')){state=demo();save();render()}}
+if(!localStorage.getItem(KEY))save();render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW:', err));
+  });
+}
+</script>
+</body></html>
